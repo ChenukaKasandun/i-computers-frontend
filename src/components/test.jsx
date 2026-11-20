@@ -1,29 +1,30 @@
 import { useState } from "react";
+import uploadFile from "../mediaUpload";
 
-export default function Test(){
+
+export default function TestPage(){
+
+    const [file,setFile] = useState(null);
+
+    async function handleUpload(){
+        
+        const url = await uploadFile(file);
+        console.log(url);
+            
+    }
     
-
-    const [count , setCount] =useState(0);
 
     return(
         <div className="w-full h-full flex justify-center items-center">
-            <div className="w-100 h-75 shadow-2xl flex items-center justify-center">
-                <button className="w-25 h-12.5 bg-red-600 text-white"
-                onClick={()=>{
-                   setCount(count - 1);
+
+            <input type="file" onChange={(e)=>{
+
+                setFile(e.target.files[0])
         
-                }}>
-                        Decrement
-                </button>
-                <h1 className="w-25 h-12.5 text-[30px] text-center">{count}</h1>
-                 <button className="w-25 h-12.5 bg-blue-600 text-white"
-                 onClick={()=>{
-                   setCount(count + 1);
-                                        
-                 }}>
-                        Increment
-                </button>
-            </div>
+                
+            }}/>
+            <button onClick={handleUpload} className="bg-red-900 p-2 text-white rounded-xl">Upload</button>
+           
         </div>
     )
 }

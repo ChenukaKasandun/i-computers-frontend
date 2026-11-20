@@ -8,6 +8,9 @@ import AdminPage from "./pages/adminPage";
 import AboutPage from "./pages/aboutPage";
 import ContactsPage from "./pages/contactsPage";
 import { Toaster } from "react-hot-toast";
+import Test from "./components/test";
+import ProductsPage from "./pages/products";
+import ProductOverViewPage from "./pages/productOverViewPage";
 
 
 function App(){
@@ -21,12 +24,15 @@ function App(){
     
 
       <Routes>
-        <Route path="/home" element={<HomePage/>}/>
+        <Route path="/" element={<HomePage/>}/>
+        <Route path="/products" element={<ProductsPage/>}/>
         <Route path="/login" element={<LoginPage/>}/>
         <Route path="/register" element={<RegisterPage/>}/>
         <Route path="/admin/*" element={<AdminPage/>}/>
         <Route path="/about" element={<AboutPage/>}/>
         <Route path="/contacts" element={<ContactsPage/>}/>
+        <Route path="/test" element={<Test/>}/>
+        <Route path="/overview/:productId" element={<ProductOverViewPage/>}/>
         <Route path="/*" element={<h1>Page Not Found</h1>}/>
 
       </Routes>

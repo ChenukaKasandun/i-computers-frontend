@@ -2,6 +2,8 @@ import axios from "axios";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { Link, useNavigate } from "react-router-dom";
+import uploadFile from "../../mediaUpload";
+
 
 export default function AdminAddProductPage(){
 
@@ -11,7 +13,7 @@ export default function AdminAddProductPage(){
     const[description,setDescription] = useState("");
     const[price,setPrice] = useState("");
     const[labelledPrice,setLabelledPrice] = useState("");
-    const[images,setImages] = useState("");
+    const[files,setFiles] = useState([]);
     const[category,setCategory] = useState("");
     const[brand,setBrand] = useState("");
     const[model,setModel] = useState("");
@@ -27,6 +29,29 @@ export default function AdminAddProductPage(){
             return;
         }
 
+        console.log(files);
+
+        const imagePromises = [];
+
+      for (let i = 0; i < files.length; i++) {
+
+        console.log(files[i]);
+        const promise = uploadFile(files[i]);
+        imagePromises.push(promise);
+    
+      }
+
+      const images = await Promise.all(imagePromises).catch((err)=>{
+        toast.error("error uploading images..!Please try agin..!");
+        console.log("Error uploading images...!");
+        console.log(err);
+        return; 
+        
+      });
+
+
+      console.log(images);
+      
         if (productId == ""||name == ""||altNames == ""||description == ""||price == ""||labelledPrice == ""||images == ""||category == ""||brand == ""||model == ""||stock == ""||isAvailable == "") {
             toast.error("Please fill all required feilds..!");
             return;
@@ -36,7 +61,6 @@ export default function AdminAddProductPage(){
         try{
 
             const altNamesInArray = altNames.split(",");
-            const imagesInArray = images.split(",");
 
             await axios.post(import.meta.env.VITE_BACKEND_URL + "/products/" , {
                 
@@ -46,7 +70,7 @@ export default function AdminAddProductPage(){
                 description : description,
                 price : price,
                 labelledPrice :labelledPrice ,
-                images : imagesInArray,
+                images : images,
                 category : category,
                 brand : brand,
                 model : model,
@@ -122,7 +146,7 @@ export default function AdminAddProductPage(){
                 
                 <div className="my-[10px] w-full">
                     <label >Images</label>
-                    <input type="text" value={images} onChange={(e)=>{setImages(e.target.value)}} className="w-full h-[40px] border-[2px] rounded-2xl px-[20px]" />
+                    <input type="file" multiple={true} onChange={(e)=>{setFiles(e.target.files)}} className="w-full h-[40px] border-[2px] rounded-2xl px-[20px]" />
                 </div>
 
                      

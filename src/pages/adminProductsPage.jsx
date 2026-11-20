@@ -1,10 +1,10 @@
 
 import axios from "axios";
 import { useEffect, useState } from "react";
-import toast from "react-hot-toast";
 import { BiPlus } from "react-icons/bi";
 import { Link } from "react-router-dom";
 import Loader from "../components/loader";
+import ProductDeleteButton from "../components/productDeleteButton";
 
 export default function AdminProductsPage() {
 
@@ -143,30 +143,19 @@ export default function AdminProductsPage() {
 
                                                     <td className="px-6 py-4">
                                                         <span className="px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">
-                                                            {item.isAvailable}
+                                                            {item.isAvailable?"Available":"Not Available"}
                                                         </span>
                                                     </td>
 
-                                                    <td className="px-6 py-4 text-gray-400">
-                                                        <button onClick={
-                                                            ()=>{
-                                                               const token = localStorage.getItem("token");
-                                                               console.log(token);
-                                                               
-                                                               axios.delete(import.meta.env.VITE_BACKEND_URL + "/products/" + item.productId,{
-                                                                headers : {
-                                                                    Authorization :`Bearer ${token}`
-                                                                }
-                                                               }).then(
-                                                                ()=>{
-                                                                    toast.success("Product deleted successfully..!")
-                                                                    setLoaded(false);
-                                                                }
-                                                               ) 
-                                                            }
-                            
-                                                            }
-                                                         className="w-[100px] bg-red-500 flex justify-center items-center text-white p-2 rounded-lg cursor-pointer hover:bg-red-700">Delete</button>
+                                                    <td className=" inline-flex px-6 py-4 text-gray-400">
+
+
+                                                        <Link to="/admin/updateproducts"
+                                                        className="px-3 py-1 bg-blue-300 rounded-md w-[70px] text-center text-white"
+                                                        state={item} >Edit</Link>
+
+                                                        <ProductDeleteButton productId = {item.productId} reload={()=>{setLoaded(false)}}/>
+                                                     
                                                     </td>
 
                                                 </tr>
