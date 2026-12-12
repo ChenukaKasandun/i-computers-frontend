@@ -17,7 +17,7 @@ export default function LoginPage(){
 
         try {
                   const res = await axios.post(import.meta.env.VITE_BACKEND_URL+"/users/login", {
-                    email : email , password : password})
+                  email : email , password : password})
                   console.log(res.data);
 
                 // Storing the value of the token in the localStorage
@@ -25,8 +25,6 @@ export default function LoginPage(){
 
                 // Accessing that token
                 const token = localStorage.getItem("token");
-
-
 
                   if (res.data.message === "Login Successfull..!") {
                 
@@ -40,7 +38,7 @@ export default function LoginPage(){
                       toast.success("Login successful..! Welcome back..!");
       
                   }else{
-                     toast.error("Login Failed..!");
+                     toast.error("Login Failed.Username or Password is incorrect..!");
                   }
    
         } catch (error) {
@@ -55,11 +53,19 @@ export default function LoginPage(){
         
     }
 
-    return(
-        <div className="w-full h-screen bg-[url('/public/freephotocc-workspace-1280538.jpg')] bg-cover bg-center bg-no-repeat flex">
+    // Login page UI
 
+    return(
+        <div className="w-full h-screen bg-[url('/public/christopher-beddies-3Hw4eDwlsn0-unsplash.jpg')] bg-cover bg-center bg-no-repeat flex">
+
+           <div className="w-[50%] h-full">
+
+        </div>
 
             <div className="w-[50%] h-full flex justify-center items-center">
+
+                  {/* Animated border wrapper */}
+                <div className="animated-border w-[456px] h-[656px] rounded-xl p-[3px]">
 
                 <div className="w-[450px] h-[650px] backdrop-blur-lg rounded-xl shadow-2xl flex flex-col items-center justify-center">
                     <h1 className="text-[40px] font-bold mb-[20px] text-amber-300">Login</h1>
@@ -68,25 +74,24 @@ export default function LoginPage(){
                         
                         setEmail(e.target.value);
                         
-                    }} type="email" placeholder="Enter your email!" className="w-[400px] h-[50px] mb-[20px] rounded-lg border border-amber-300 p-[10px] text-[20px] focus:outline-none focus:ring-2 focus:ring-amber-300" />
-
+                    }} type="email" placeholder="Enter your email!" className="w-[400px] h-[50px] mb-[20px] rounded-lg border text-amber-300 border-amber-300 p-[10px] text-[20px] focus:outline-none focus:ring-2 focus:ring-amber-300" />
                     <input onChange={(e)=>{
 
                         setPassword(e.target.value);
 
-                    }} type="password" placeholder="Enter your password!" className="w-[400px] h-[50px] mb-[20px] rounded-lg border border-amber-300 p-[10px] text-[20px] focus:outline-none focus:ring-2 focus:ring-amber-300" />
+                    }} type="password" placeholder="Enter your password!" className="w-[400px] h-[50px] mb-[20px] rounded-lg border text-amber-300 border-amber-300 p-[10px] text-[20px] focus:outline-none focus:ring-2 focus:ring-amber-300" />
 
-                    <p className="text-white-italic mb-5">Forget your password?<Link to="/register" className="text-amber-400 not-italic"> Reset it here!</Link></p>
+                    <p className="text-white italic mb-5">Forget your password?<Link to="/register" className="text-amber-400 not-italic"> Reset it here!</Link></p>
 
                     <button onClick={login} className="w-[400px] h-[50px] bg-amber-400 text-white font-bold text-[20px] rounded-lg hover:bg-transparent border border-b-black">Login</button>
 
-                    <p className="text-white-italic">Don't have an account?<Link to="/register" className="text-amber-400 not-italic"> Register here!</Link></p>
+                    <p className="text-white italic">Don't have an account?<Link to="/register" className="text-amber-400 not-italic"> Register here!</Link></p>
+                </div>
+
                 </div>
                 
              </div>
-            <div className="w-[50%] h-full">
-
-            </div>
+          
             
         </div>
     );

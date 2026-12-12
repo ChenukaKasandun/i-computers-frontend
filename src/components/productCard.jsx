@@ -9,12 +9,12 @@ export default function ProductCard(props) {
 
             <div className="w-full h-[300px] relative">
 
-
                 <img src={product.images[1]} className="w-full h-[full] absolute bg-white object-cover" />
                 <img src={product.images[0]} className="w-full h-[full] absolute bg-white primary-image hover:opacity-0 transition-opacity duration-300 object-cover" />
             </div>     
         
 
+{/* Product details section */}
         <div className="w-full h-[150px] p-2 flex flex-col">
             <h1 className="text-white font-semibold text-lg text-center">{product.name}</h1>
             <div className="w-full flex flex-row justify-center">
@@ -32,9 +32,11 @@ export default function ProductCard(props) {
                 </h2>
         </div>
 
+        {/* absolute referes to overlap dev  */}
+
         <div className="w-full h-[150px] bottom-0 opacity-0 absolute buttons  bg-white flex flex-row justify-center items-center gap-4 transition-opacity duration-300 ">
 
-                <Link to={"/overview/"+product.productId} className="px-4 py-2 bg-red-300 text-white rounded-md hover:bg-black transition h-[50px] w-[150px] flex justify-center items-center">View details</Link>
+        <Link to={"/overview/"+product.productId} className="px-4 py-2 bg-red-300 text-white rounded-md hover:bg-black transition h-[50px] w-[150px] flex justify-center items-center">View details</Link>
 
         </div>
 

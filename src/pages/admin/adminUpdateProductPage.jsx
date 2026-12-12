@@ -8,7 +8,6 @@ import uploadFile from "../../mediaUpload";
 
 export default function AdminUpdateProductPage(){
 
-
     const location = useLocation();
     console.log(location);
     
@@ -29,6 +28,8 @@ export default function AdminUpdateProductPage(){
        // eslint-disable-next-line react-hooks/immutability
        window.location.href = "/admin/products";
     }
+
+    // Update function
 
     async function updateProduct(){
         const token = localStorage.getItem("token");
@@ -111,6 +112,8 @@ export default function AdminUpdateProductPage(){
 }
     }
 
+
+    // Form element
     return(
 
         <div className="w-full flex justify-center p-[50px] overflow-y-scroll">
@@ -122,7 +125,6 @@ export default function AdminUpdateProductPage(){
                 <div className="my-[10px] w-[40%]">
                     <label >Product ID</label>
                     <input disabled type="text" value={productId} onChange={(e)=>{setProductId(e.target.value)}} className="w-full h-[40px] border-[2px] rounded-2xl px-[20px]" />
-                    <p className="text-sm text-gray-500 w-full text-right">Provide a uinque product ID</p>
                 </div>
 
                 <div className="my-[10px] w-[40%]">
@@ -193,7 +195,7 @@ export default function AdminUpdateProductPage(){
                     <input type="text" value={stock} onChange={(e)=>{setStock(e.target.value)}} className="w-full h-[40px] border-[2px] rounded-2xl px-[20px]" />
                 </div>
   
-                  <div className="my-[10px] flex flex-col w-[40%]">
+                <div className="my-[10px] flex flex-col w-[40%]">
                     <label >Available : </label>
                     <select className="w-full h-[40px] border-[2px] rounded-2xl px-[20px]" value={isAvailable} onChange={(e)=>{setIsAvailable(e.target.value === "true")}}>
                         <option value={"true"}>Yes</option>

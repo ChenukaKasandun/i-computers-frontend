@@ -28,7 +28,7 @@ export default function ProductsPage() {
    <div className="w-full h-[calc(100vh-100px)]">
 
      {
-
+// Loading product cards
         !loaded?<Loader/>:
         <div className="w-full flex justify-center p-4 flex-row flex-wrap">
 
