@@ -26,7 +26,7 @@ export function addToCart(product, quantity) {
       name: product.name,
       price: product.price,
       labelledPrice: product.labelledPrice,
-      quantity: product.quantity,
+      quantity: quantity,
       image: product.images[0],
     });
 

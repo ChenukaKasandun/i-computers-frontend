@@ -2,6 +2,7 @@ import { Link, Route, Routes } from "react-router-dom";
 import AdminProductsPage from "./adminProductsPage";
 import AdminAddProductPage from "./admin/adminAddProductPage";
 import AdminUpdateProductPage from "./admin/adminUpdateProductPage";
+import AdminOrdersPage from "./admin/adminOrdersPage";
 
 export default function AdminPage(){
     return(
@@ -23,7 +24,7 @@ export default function AdminPage(){
             </div>
             <div className="w-[calc(100%-300px)] h-full overflow-y-scroll border-[10px] rounded-2xl">
         <Routes path="/">
-            <Route path="/" element={<h1>Orders</h1>}/>
+            <Route path="/" element={<AdminOrdersPage />}/>
             <Route path="/products" element={<AdminProductsPage />}/>
             <Route path="/addproducts" element={<AdminAddProductPage />}/>
             <Route path="/updateproducts" element={<AdminUpdateProductPage />}/>

@@ -1,5 +1,7 @@
 
+import axios from "axios";
 import { useState } from "react";
+import toast from "react-hot-toast";
 import { BsChevronUp } from "react-icons/bs";
 import { useLocation, useNavigate } from "react-router-dom";
 
@@ -7,6 +9,9 @@ export default function CheckoutPage(){
 
    const location = useLocation();
    const navigate = useNavigate();
+   const [name, setName] = useState("");
+   const [address , setAddress] = useState("");
+   const [phone , setPhone] = useState("");
    const [cart, setCart] = useState(location.state);
 
    if (location.state == null) {
@@ -21,6 +26,58 @@ export default function CheckoutPage(){
 
     return total;
    }
+
+    // Order submit function
+    function submitOrder(){
+       const token = localStorage.getItem("token");
+
+       if (token == null) {
+        toast.error("You must be logged in to place an order..!")
+        navigate("/login");
+        return;
+       }
+
+       const orderItems = [];
+
+       cart.forEach((item)=>{
+        orderItems.push({
+            productId : item.productId,
+            quantity : item.quantity,
+            name : item.name
+        })
+       })
+
+       axios.post(import.meta.env.VITE_BACKEND_URL + "/orders",{
+        name : name,
+        address : address,
+        phone : phone,
+        items : orderItems
+       },{
+        headers : {
+            "Authorization" : `Bearer ${token}`
+        }
+       }).then(()=>{
+            toast.success("order placed successfully..!");
+            // clearing the cart
+            localStorage.removeItem("cart"); 
+            setCart([]);
+            
+            navigate("/orders");
+            
+       }).catch((error)=>{
+       console.log("Full error:", error);
+
+       console.log("Error message:", error.message);
+       console.log("Response status:", error.response?.status);
+       console.log("Backend error:", error.response?.data);
+
+       toast.error(
+       error.response?.data?.message || error.message || "Error placing order!"
+  );
+       })
+
+       
+    }
 
     return(
         <div className="w-full flex flex-col items-center p-[20px]">
@@ -76,9 +133,36 @@ export default function CheckoutPage(){
             )
         }
 
+        <div className="w-[50%] p-4 rounded-xl overflow-hidden shadow-2xl my-1 flex flex-wrap justify-between items-center">
+          <div className="flex flex-col w-[50%]">
+          <label>Name</label>
+          <input 
+          type="text"
+          value={name} 
+          onChange={(e)=>setName(e.target.value)}
+          className=" px-6 py-3 rounded border-2  border-black focus:border-black outline-none w-[300px]"
+          />
+          </div>
+          <div className="flex flex-col w-[50%]">
+          <label>Phone</label>
+          <input type="text"
+          value={phone}
+          onChange={(e)=> setPhone(e.target.value)}
+          className=" px-6 py-3 rounded border-2 border-black outline-none  w-[300px]" />
+          </div>
+           <div>
+          <label className="flex flex-col w-full">Address</label>
+          <textarea type="text"
+          value={address}
+          onChange={(e)=> setAddress(e.target.value)}
+          className=" px-6 py-3 rounded border-2 border-black outline-none  w-full" />
+          </div>
+        </div>
+
+        
         <div className="w-[50%] h-[150px] rounded-xl overflow-hidden shadow-2xl my-1 flex justify-between items-center">
             <button
-            to="/checkout"
+            onClick={submitOrder}
             className="self-center ml-4 px-6 py-3 rounded bg-black text-white hover:bg-black trasition">
                 Order Now
 
@@ -87,6 +171,7 @@ export default function CheckoutPage(){
             LKR. {getCartTotal().toFixed(2)}
            </span>
         </div>
+
 
 
         </div>
